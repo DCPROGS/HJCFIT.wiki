@@ -38,7 +38,7 @@ best to not go there just yet.
 The exception hierarcy is currently in errors.h in the likelihood directory. There is no more
 structure than deriving from root:
 
-``````{.c++}
+```cpp
 
 namespace DCProgs {
 
@@ -55,6 +55,6 @@ namespace DCProgs {
   }
 }
 
-``````
+```
 
 Please add exceptions to that file. Improve if you want a more explicit hierarchy.
