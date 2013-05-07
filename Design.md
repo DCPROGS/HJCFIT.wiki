@@ -7,12 +7,15 @@ Coding Frameworks
 * unit-testing: googletest
 * documentation: doxygen for now. Later on, we might want to complement it with
   [breathe](http://michaeljones.github.io/breathe/)
+* Exploration crap in _exploration_ sub-directory
+* _likelihood_ source in likelihood sub-directory
+* tests in _test_ sub-directory of relevant source, e.g. _likelihood/tests/_.
 
 
 Coding Pfaff:
 -------------
 
-General types, macros, and defines all go in DCProgsConfig.h.in in the root of the
+General *types*, *macros*, and *defines* all go in _DCProgsConfig.h.in_ in the root of the
 directory. If we need better separation at some point, lets think about it then.
 
 Coding styles: 
@@ -20,8 +23,8 @@ Coding styles:
 * tabwidth is 2
 * column width is 100
 * with the exception of $Q$, variables are all lower case
-* classes start with a capital and are camel-cased.
-* method are lowercase 
+* classes start with a capital and are camel-cased
+* method and variables are lowercase, with \_ as word separation
 * private/protected members end with an "\_"
 * input variables in a method start with an "\_"
 
@@ -46,15 +49,136 @@ namespace DCProgs {
     
     //! All explicit DCProgs exception derive from this, for easy catching,
     class Root : public std::exception {};
-    //! Input size error
-    class Domain : public Root, virtual public std::domain_error {
-      public:
-        explicit Domain(char const *_message) DC_NOEXCEPT : Root(), std::domain_error(_message) {};
-        virtual char const* what() const DC_NOEXCEPT { return this->std::domain_error::what(); }
-    };
+    //! Math (convergence, domain, etc) error
+    class Math : public Root { };
+    //! Math error which carries a message.
+    class Mass : public Math { ... };
+
+    //! Input error to a math problem
+    class Domain : public Math, virtual public std::domain_error { ... }
   }
 }
 
 ```
 
 Please add exceptions to that file. Improve if you want a more explicit hierarchy.
+
+
+Likelihood Interface:
+---------------------
+
+
+The whole deal should go through a function of the form:
+
+```cpp
+  //! Returns the likelihood of a burst
+  //! \param[in] _gmat: Input extended or ideal G matrix defining the markov process.
+  //! \param[in] _series: series with open/shut times for a single burst
+  template<class T_GMATRIX, class T> t_real
+    likelihood(T_GMATRIX const &_gmat, Eigen::DenseBase<T> const &_series) {
+
+      // The folloing interface should exist
+      t_rmatrix X = _gmat.laplace_aa(...)
+      t_rmatrix X = _gmat.laplace_fa(...)
+      t_rmatrix X = _gmat.laplace_af(...)
+      t_rmatrix X = _gmat.laplace_ff(...)
+    }
+```
+
+This function yields the likelihood. It is currently unimplemented.
+It acts on one of two objects: (i) the ideal transition matrix of the Markov process, (ii) the
+missed-even equivalent. These objects are defined with the following interface.
+
+
+```cpp
+namespace DCProgs {
+
+  //! \brief Ideal transition matrix of open and shut intervals
+  //! \details Given a transition matrix $Q$ it is possible to figure out the evolution of any given
+  //!          system. 
+  class IdealG : protected StateMatrix {
+
+    public:
+      IdealG() : StateMatrix() {}
+      //! \brief Constructor with parameters.
+      //! \details Calls set method with input parameters.
+      //! \param[in] _matrix: Any matrix or matrix expression from Eigen. Will become the transition
+      //!                     matrix. Diagonal elements are transformed as explain in set(). Open
+      //!                     states should be in the top rows.
+      //! \param[in] _nopen: Number of open states. 
+      //! \throws errors::Domain if input has incorrect values or size.
+      template<class T>
+        IdealG(Eigen::DenseBase<T> const &_matrix, t_int _nopen);
+  
+      //! \brief Sets Q matrix and the number of open states.
+      //! \details Enforces \f[Q{ii} = -\sum_{j\neqi} Q{ij}]\f.
+      //!          It is expected that open states are the top rows [0, _nopen].
+      void set(t_rmatrix const &_Q, t_int const &_nopen);
+      //! Gets Q matrix. 
+      t_rmatrix const & get_Q() const { return this->matrix; }
+      //! Gets the number of open states
+      t_int const & get_nopen() const { return this->nopen; }
+
+      //! Open to open transitions.
+      auto aa(t_real t) const -> decltype( t_rmatrix::Zero(nopen, nopen) );
+      //! Shut to shut transitions.
+      t_rmatrix ff(t_real t) const;
+      //! Shut to open transitions.
+      auto fa(t_real t) const -> decltype( (t*StateMatrix::ff()).exp()*StateMatrix::fa() );
+      //! Open to shut transitions.
+      auto af(t_real t) const -> decltype( (t*StateMatrix::aa()).exp()*StateMatrix::af() );
+
+      //! Laplace transform of open to open transitions.
+      auto laplace_aa(t_real s) const -> decltype(aa(0)) { return this->aa(0); }
+      //! Laplace transform of shut to shut transitions.
+      auto laplace_ff(t_real s) const -> decltype(ff(0)) { return this->ff(0); }
+      //! Laplace transform of shut to open transitions.
+      t_rmatrix laplace_fa(t_real s) const;
+      //! Open to shut transitions.
+      t_rmatrix laplace_af(t_real t) const;
+  };
+}
+```
+
+The main interface are the `laplace_...` functions that will be called to actually compute the
+likelihoods. The class derives from `StateMatrix`, a tuple (more or less) which holds the matrix of
+transition rates for the mechanism, and a the number of open states. The open states are always at
+the top of the matrix. In any case, `StateMatrix` is defined as:
+
+
+```cpp
+namespace DCProgs {
+
+  //! \brief State matrix that can  be partitioned into open/shut states.
+  //! \details In practice, this is a two tuple with some helper functions to get corners.
+  struct StateMatrix {
+
+    //! Number of open states.
+    t_int nopen; 
+    //! The matrix itself.
+    t_rmatrix matrix; 
+
+    //! Constructor
+    StateMatrix() : matrix(0,0), nopen(0) {}
+    //! Constructor
+    template<class T>
+      StateMatrix   (Eigen::DenseBase<T> const &_c, t_int _nopen = 0)
+                  : matrix(_c), nopen(_nopen) {}
+  
+    //! Open to open transitions.
+    auto aa() const -> decltype( matrix.topLeftCorner(nopen, nopen) );
+    //! Open to shut transitions.
+    auto af() const -> decltype( matrix.topRightCorner(nopen, nopen) );
+    //! Shut to open transitions.
+    auto fa() const -> decltype( matrix.bottomLeftCorner(nopen, nopen) );
+    //! Shut to shut transitions.
+    auto ff() const -> decltype( matrix.bottomRightCorner(nopen, nopen) );
+  };
+}
+```
+
+
+Additional interface:
+---------------------
+
+ * calculation of the equilibrium vectors in _equilibrium.h_
