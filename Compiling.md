@@ -88,8 +88,7 @@ are the technicalities:
   * Modern gnu libraries can be specified with "-cxxlib=/path/to/gccdir"
   * And we need to make sure the libraries are available when running the code
 
-  > module swap compilers/intel/11.1/072 compilers/intel/13.0/028
-  > # Do the next line only once...
+  > module swap compilers/intel/11.1/072 compilers/intel/13.0/028 
   > export LD_LIBRARY_PATH=/shared/ucl/apps/gcc/4.6.3/lib:/shared/ucl/apps/gcc/4.6.3/lib64:$LD_LIBRARY_PATH
   > CXX="icpc -std=c++11 -cxxlib=/shared/ucl/apps/gcc/4.6.3/ " cmake ..
   > make 
