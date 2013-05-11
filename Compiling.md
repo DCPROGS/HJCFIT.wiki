@@ -38,13 +38,15 @@ are two possibilities.
   1. Directly from the [eigen3](http://eigen.tuxfamily.org/index.php?title=Main_Page) website. Eigen
   does not require any compilation to be installed, so it is a simple process.
   1. If a sufficiently recent version of [CMake](http://www.cmake.org/) was obtained:
-
+ 
+```Bash 
    > cd /path/to/DCProgs
    > cd external
    > mkdir build
    > cd build
    > cmake .. -DCMAKE_INSTALL_PREFIX=/path/where/to/install/eigen
    > make install
+```
 
 
 
@@ -53,16 +55,19 @@ Compilation on MAC:
 
 For any compiler, do:
 
+```Bash
    > cd /path/to/DCProgs
    > mkdir build
    > cd build
+```
 
 Then, using Apple's compiler:
 
+```Bash
    > CXX="g++ -std=c++11 -stdlib=c++ " cmake .. 
    > make
    > make test # Optional
-
+```
 
 
 Compilation on Legion:
@@ -70,16 +75,20 @@ Compilation on Legion:
 
 For any compiler, do:
 
+```Bash
    > cd /path/to/DCProgs
    > mkdir build
    > cd build
+```
 
 Then, if the prefered compiler is g++:
 
+```Bash
    > module swap compilers/intel/11.1/072 compilers/gnu/4.6.3
    > CXX=" g++ std=c++0x " cmake ..
    > make
    > make test 
+```
 
 If, however, the prefered compiler is intel, things can get a bit hairy. Intel seems to come with
 outdated c++ standard libraries, making its claims to be c++11 compatible somewhat technical. Here
@@ -88,9 +97,11 @@ are the technicalities:
   * Modern gnu libraries can be specified with "-cxxlib=/path/to/gccdir"
   * And we need to make sure the libraries are available when running the code
 
+```Bash
   > module swap compilers/intel/11.1/072 compilers/intel/13.0/028 
+  > # Do following line only once
   > export LD_LIBRARY_PATH=/shared/ucl/apps/gcc/4.6.3/lib:/shared/ucl/apps/gcc/4.6.3/lib64:$LD_LIBRARY_PATH
   > CXX="icpc -std=c++11 -cxxlib=/shared/ucl/apps/gcc/4.6.3/ " cmake ..
   > make 
   > make test
-
+```
