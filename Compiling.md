@@ -64,7 +64,7 @@ For any compiler, do:
 Then, using Apple's compiler:
 
 ```Bash
-   > CXX="g++ -std=c++11 -stdlib=c++ " cmake .. 
+   > CXXFLAGS="-std=c++11 -stdlib=libc++ " cmake .. 
    > make
    > make test # Optional
 ```
