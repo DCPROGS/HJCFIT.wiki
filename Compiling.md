@@ -48,7 +48,7 @@ are two possibilities.
    > make install
 ```
 
-
+If compiling the unit-tests, then [subversion](http://subversion.tigris.org/) is also required, as well as an internet connection. The [gtest](https://code.google.com/p/googletest/) is downloaded the first time the code is compiled, and updated each time. 
 
 Compilation on MAC:
 -------------------
@@ -105,3 +105,21 @@ are the technicalities:
   > make 
   > make test
 ```
+
+
+Compiling on Windows with Visual Studio 2012
+--------------------------------------------
+
+The simplest approach is to open the Developer Command prompt and navigate to the source of DCProgs. 
+Then:
+
+```bash
+  > mkdir build
+  > cd build
+  > cmake .. -DEIGEN3_INCLUDE_DIR=/path/to/eigen
+  > cmake --build .
+  > ctest .
+```
+
+The above will create a build directory, configure the build, build, and run the tests. It is expected that [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) and [CMake](http://www.cmake.org/) are installed  before making these calls. 
+
