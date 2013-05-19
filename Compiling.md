@@ -1,3 +1,6 @@
+**NOTE:** The following depends is for branch features/compilation.
+
+
 Compiling DCProgs
 -----------------
 
@@ -22,33 +25,24 @@ A couple of desing decisions affect the compilation of DCProgs.
 Dependencies
 ------------
 
-It is expected that a fairly modern compiler is available on the machine. This should mean g++-4.6
-or greater on any platform, g++-4.2 on Mountain Lion (it uses CLANG for c++11), intel 13 with gnu
-standard libraries from g++ 4.6 (intel provides older gnu standard libraries).
+1. Modern C++ compiler: 
 
-The first step is to obtain a modern version of [CMake](http://www.cmake.org/) (1.8 or greater). On
-supercomputers, it will most likely be available as a module. Otherwise, it is available from the
-[CMake](http://www.cmake.org/) website itself, or as a package. On window, one could trial
-[chocolatey](http://chocolatey.org/).
+    * g++-4.6 or greater on any platform,
+    * clang with g++-4.2 on Mountain Lion
+    * intel 13 with gnu standard libraries from g++ 4.6 (intel provides older gnu standard libraries).
 
-The second step is to obtain [eigen3](http://eigen.tuxfamily.org/index.php?title=Main_Page). There
-are two possibilities.
+1. [CMake](http://www.cmake.org/)
+   It is available on any platform, either directly through its website or via a packaging system
+   (yum, apt-get for Linux, [homebrew](http://mxcl.github.io/homebrew/) for Mac,
+   [chocolatey](http://chocolatey.org/) for windows)
 
-  1. On Mac/Linux, using the relevant package installer (`brew`, `apt-get`, `yum`).
-  1. Directly from the [eigen3](http://eigen.tuxfamily.org/index.php?title=Main_Page) website. Eigen
-  does not require any compilation to be installed, so it is a simple process.
-  1. If a sufficiently recent version of [CMake](http://www.cmake.org/) was obtained:
- 
-```Bash 
-   > cd /path/to/DCProgs
-   > cd external
-   > mkdir build
-   > cd build
-   > cmake .. -DCMAKE_INSTALL_PREFIX=/path/where/to/install/eigen
-   > make install
-```
+1. [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page): Users can either install eigen, or
+   install [mercurial](http://mercurial.selenic.com/) and let the build process download eigen. The
+   latter requires CMake >= 2.8.10. 
 
-If compiling the unit-tests, then [subversion](http://subversion.tigris.org/) is also required, as well as an internet connection. The [gtest](https://code.google.com/p/googletest/) is downloaded the first time the code is compiled, and updated each time. 
+1. [subversion](http://subversion.tigris.org/) _when compiling tests_: the build process will
+   download the [GTest](https://code.google.com/p/googletest/) framework using
+   [subversion](http://subversion.tigris.org/).
 
 Compilation on MAC:
 -------------------
@@ -57,16 +51,8 @@ For any compiler, do:
 
 ```Bash
    > cd /path/to/DCProgs
-   > mkdir build
-   > cd build
-```
-
-Then, using Apple's compiler:
-
-```Bash
-   > CXXFLAGS="-std=c++11 -stdlib=libc++ " cmake .. 
-   > make
-   > make test # Optional
+   > mkdir build && cd build
+   > cmake ..
 ```
 
 
@@ -77,40 +63,32 @@ For any compiler, do:
 
 ```Bash
    > cd /path/to/DCProgs
-   > mkdir build
-   > cd build
+   > mkdir build && cd build
 ```
 
-Then, if the prefered compiler is g++:
+Then, if the preferred compiler is g++, the module `compilers/gnu/4.6.3` should first be loaded.
 
 ```Bash
    > module swap compilers/intel/11.1/072 compilers/gnu/4.6.3
-   > CXX=" g++ std=c++0x " cmake ..
-   > make
-   > make test 
 ```
 
-If, however, the prefered compiler is intel, things can get a bit hairy. Intel seems to come with
-outdated c++ standard libraries, making its claims to be c++11 compatible somewhat technical. Here
-are the technicalities:
-
-  * Modern gnu libraries can be specified with "-cxxlib=/path/to/gccdir"
-  * And we need to make sure the libraries are available when running the code
+If, instead, the intel compiler is wanted, then the module is `compilers/intel/13.0/028_cxx11`. 
 
 ```Bash
-  > module swap compilers/intel/11.1/072 compilers/intel/13.0/028 
-  > # Do following line only once
-  > export LD_LIBRARY_PATH=/shared/ucl/apps/gcc/4.6.3/lib:/shared/ucl/apps/gcc/4.6.3/lib64:$LD_LIBRARY_PATH
-  > CXX="icpc -std=c++11 -cxxlib=/shared/ucl/apps/gcc/4.6.3/ " cmake ..
-  > make 
-  > make test
+   > module swap compilers/intel/11.1/072 compilers/intel/13.0/028_cxx11
 ```
+
+Then, assuming that eigen was installed to `$HOME/usr`:
+
+   > cmake -DEIGEN3_INCLUDE_DIR=$HOME/usr ..
+   > make
+   > make test 
 
 
 Compiling on Windows with Visual Studio 2012
 --------------------------------------------
 
-The simplest approach is to open the Developer Command prompt and navigate to the source of DCProgs. 
+The simplest approach is to open the Developer Command prompt and navigate to the source of DCProgs.
 Then:
 
 ```bash
@@ -121,5 +99,76 @@ Then:
   > ctest .
 ```
 
-The above will create a build directory, configure the build, build, and run the tests. It is expected that [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) and [CMake](http://www.cmake.org/) are installed  before making these calls. 
+The above will create a build directory, configure the build, build, and run the tests. It is
+expected that [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) and
+[CMake](http://www.cmake.org/) are installed  before making these calls. 
 
+However,  if [mercurial](http://mercurial.selenic.com/) is installed, then it is also possible to
+have the build process download [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) by
+itself. The process is then:
+
+```bash
+  > mkdir build
+  > cd build
+  > cmake .. 
+  > cmake --build .
+  > ctest .
+```
+
+Compiling on Windows with MinGW
+-------------------------------
+
+[MinGW](http://www.mingw.org/) is a _Minimalist GNU for Windows_, meaning it is a light-weight,
+open-source equivalent[^without the brittle shiny] for the Visual Studio framework. Here, we expect
+that it was installed with [MSYS](http://www.mingw.org/wiki/MSYS). To compile DCProgs, please open a
+MinGW shell, and:
+
+```bash
+  > cd /path/to/dcprogs_source
+  > mkdir build && cd build
+  > cmake -G "MSYS Makefiles" ..
+  > make 
+  > make test
+```
+
+
+Some interesting CMake command-line options
+-------------------------------------------
+
+CMake does provide a gui and a ncurse interface. They are not covered here, but highly recommended
+nevertheless. 
+
+
+Installing to a particular root directory from the command-line with CMake is fairly easy: 
+
+```bash
+  > cd /path/to/dcprogs_source/build
+  > cmake .. -DCMAKE_INSTALL_PREFIX=/path/to/install/to
+  > make 
+  > make install
+```
+
+The above will put executable in `/path/to/install/to/bin`, headers in
+`/path/to/install/to/include`, and libraries in `/path/to/install/to/lib`.
+
+Similarly, compiling with a particular installation of
+[eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) in mind can be done with:
+
+```bash
+  > cd /path/to/dcprogs_source/build
+  > cmake .. -DEIGEN3_INCLUDE_DIR=/path/to/include
+```
+
+`path/to/include` should have a directory called `eigen` or `eigen2`.
+
+
+Finally, it is possible to set the compiler explicitly. However, this *must* be done at the very
+start. If CMake was run in the build directory, then everything in that directory should be
+deleted[^delete the build, not the source directory!] before attempting to set the compiler. 
+
+```bash
+  > cd /path/to/dcprogs_source
+  > mkdir build && build
+  > cmake .. -DCMAKE_CXX_COMPILER=/path/to/compiler
+  > make
+```
