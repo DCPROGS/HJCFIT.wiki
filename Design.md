@@ -220,8 +220,8 @@ class T {
 ```
 
 The `operator()` should return $C_{iml}$ lower down in the recursion. The two getters are objects
-needed in the recusion itself, e.g. the spectral matrices (projector over eigenvectors) and the
-eigenvalues. The last method returns the number of eigenvalues.
+needed in the recusion itself, e.g. the eigenvalues of the transfer matrix. The last method returns
+the number of eigenvalues of the transfer matrix.
 
 The second template argument to `recursion_formula` should be a
 functor returning an appropriate zero: e.g. a matrix (or Eigen expression) if `T::t_element` is a
