@@ -1,6 +1,3 @@
-**NOTE:** The following depends is for branch features/compilation.
-
-
 Compiling DCProgs
 -----------------
 
