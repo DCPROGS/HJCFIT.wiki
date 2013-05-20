@@ -177,8 +177,60 @@ namespace DCProgs {
 }
 ```
 
+Recursion Formula for missed events:
+------------------------------------
+
+**NOTE:** Currently only in branch `features/recursion`.
+
+This feature is implemented in _likelihood/recursion.h_. The objective is to offer a way to compute
+the $C_{iml}$ matrices of eq. 3.18 from [Hawkes, Jalali, Colquhoun
+(1990)](http://dx.doi.org/10.1109/24.61316). It is implemented as a template function
+taking two template arguments: 
+
+```cpp
+  template<class T, class T_ZERO> 
+    typename T::t_element recursion_formula( T & _C, t_int _i, t_int _m, t_int _l,
+                                             T_ZERO const &_zero );
+```
+
+This approach means that we can test the implementation of the recursion using less complex object
+(e.g. where each $C_{iml}$ is a real number, rather than a matrix), and separate the recursion
+behavior from other concerns (for instance caching previously computed $C_{iml}$, or using arbitrary
+precision types,...)
+
+The first template argument, `T & _C`, is an object with a specific interface. In practice, it
+stands for the whole set of $C_{iml}$. The function above is capable of computing $C_{iml}$ as long
+as the object `_C` can somehow compute prior $C_{iml}$ terms. Hence, we can set up the recursion.
+The interface that `_C` must provide is as follows:
+
+```cpp
+class T {
+  //! Type of the element
+  typedef t_element;
+
+  //! Returns (prior) element in recursion
+  t_element operator()(t_int _i, t_int _j, t_int _m);
+  //! \brief Returns D objects, e.g. \f$A_{iAF}e^{Q_{FF}\tau}Q_{FA}\f$.
+  auto getD(t_int _i) const;
+  //! Returns specific eigenvalue of \f$Q\f$.
+  auto get_eigval(t_int _i) const;
+  //! Returns number of eigenvalues.
+  t_int nbeigval(t_int _i) const;
+};
+```
+
+The `operator()` should return $C_{iml}$ lower down in the recursion. The two getters are objects
+needed in the recusion itself, e.g. the spectral matrices (projector over eigenvectors) and the
+eigenvalues. The last method returns the number of eigenvalues.
+
+The second template argument to `recursion_formula` should be a
+functor returning an appropriate zero: e.g. a matrix (or Eigen expression) if `T::t_element` is a
+matrix, or simply the real number zero if `T:t_element` is a real number.
+
 
 Additional interface:
 ---------------------
 
- * calculation of the equilibrium vectors in _equilibrium.h_
+ * calculation of the equilibrium vectors in _equilibrium.h_. There are currently two interfaces,
+   one for c++, and one that can be accesed from python via ctypes, as done in _exploration/Time
+   series.ipynb_ (branch features/time_filter).
