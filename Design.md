@@ -184,7 +184,7 @@ Recursion Formula for missed events:
 
 This feature is implemented in _likelihood/recursion.h_. The objective is to offer a way to compute
 the $C_{iml}$ matrices of eq. 3.18 from [Hawkes, Jalali, Colquhoun
-(1990)](http://dx.doi.org/10.1109/24.61316). It is implemented as a template function
+(1990)](http://rsta.royalsocietypublishing.org/content/332/1627/511). It is implemented as a template function
 taking two template arguments: 
 
 ```cpp
