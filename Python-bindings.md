@@ -20,7 +20,7 @@ As usual, it is a bit more difficult than strictly necessary. I'm currently work
 CMake has to be told explicitly where to find python:
 
 ```bash
-> cmake -DPYTHON_LIBRARY="C:\Anaconda\python33.dll" `      
+> cmake -DPYTHON_LIBRARY="C:\Anaconda\python27.dll" `      
 >>>     -DPYTHON_EXECUTABLE="C:\Anaconda\python.exe" `
 >>>     -DPYTHON_INCLUDE_DIR="C:\Anaconda\include
 ```
