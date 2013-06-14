@@ -6,7 +6,7 @@ The following is in `features/python` branch for now
 [SWIG](http://www.swig.org/) was chosen because it is a fairly popular wrapper language for C/C++. It less verbose than bare-metal C API, and less painful to install than [boost::python](http://www.boost.org/doc/libs/1_53_0/libs/python/doc/index.html). Furthermore, it could be used to generate bindings to other languages as well (R, for instance). 
 The interface files will reside in `likelihood/python/`. It seems CMake has difficulty generating dependency graphs for this tool, so it might mean we must stick to a single file.
 
-[behave](http://pythonhosted.org/behave/) provides a Behavior Driven Development interface for python. Since python is likely to provide the glue between mechanisms, likelihood, and optimizers, it makes sense to use this "_Given_ A, _When_ B happens, _Then_ C results" testing framework. Currently, features are located in `likelihood/python/features`, and feature implementations in `likelihood/python/features/steps`. It is not yet in the cmake testing framework. It needs to be run from the commandline *after* installation.
+[behave](http://pythonhosted.org/behave/) provides a Behavior Driven Development interface for python. Since python is likely to provide the glue between mechanisms, likelihood, and optimizers, it makes sense to use this " _Given_ A, _When_ B happens, _Then_ C results " testing framework. Currently, features are located in `likelihood/python/features`, and feature implementations in `likelihood/python/features/steps`. It is not yet in the cmake testing framework. It needs to be run from the commandline *after* installation.
 
 ```Bash
 > behave /path/to/dcprogs/likelihood/python/features/ 
