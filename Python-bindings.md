@@ -11,3 +11,26 @@ The interface files will reside in `likelihood/python/`. It seems CMake has diff
 ```Bash
 > behave /path/to/dcprogs/likelihood/python/features/ 
 ```
+
+
+Python bindings on Windows
+--------------------------
+
+As usual, it is a bit more difficult than strictly necessary. I'm currently working with [anaconda](). 
+CMake has to be told explicitly where to find python:
+
+```bash
+> cmake -DPYTHON_LIBRARY="C:\Anaconda\python33.dll" `      
+>>>     -DPYTHON_EXECUTABLE="C:\Anaconda\python.exe" `
+>>>     -DPYTHON_INCLUDE_DIR="C:\Anaconda\include
+```
+
+Or, after installing python 3 with conda:
+
+```bash
+> cmake -DPYTHON_LIBRARY="C:\Anaconda\envs\py3k\python33.dll" `      
+>>>     -DPYTHON_EXECUTABLE="C:\Anaconda\envs\py3k\python.exe" `
+>>>     -DPYTHON_INCLUDE_DIR="C:\Anaconda\envs\py3k\include
+```
+
+The above works in the powershell.
