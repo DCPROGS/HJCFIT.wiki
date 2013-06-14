@@ -16,7 +16,7 @@ The interface files will reside in `likelihood/python/`. It seems CMake has diff
 Python bindings on Windows
 --------------------------
 
-As usual, it is a bit more difficult than strictly necessary. I'm currently working with [anaconda](). 
+As usual, it is a bit more difficult than strictly necessary. I'm currently working with [anaconda](http://continuum.io/downloads.html). 
 CMake has to be told explicitly where to find python:
 
 ```bash
