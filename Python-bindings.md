@@ -20,17 +20,11 @@ As usual, it is a bit more difficult than strictly necessary. I'm currently work
 CMake has to be told explicitly where to find python:
 
 ```bash
-> cmake -DPYTHON_LIBRARY="C:\Anaconda\python27.dll" `      
->>>     -DPYTHON_EXECUTABLE="C:\Anaconda\python.exe" `
->>>     -DPYTHON_INCLUDE_DIR="C:\Anaconda\include
+> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include
 ```
 
-Or, after installing python 3 with conda:
+***Warning:*** The version of anaconda, whether 32bit or 64bit, must match! One my system, where I have anaconda 64bits, the command becomes:
 
 ```bash
-> cmake -DPYTHON_LIBRARY="C:\Anaconda\envs\py3k\python33.dll" `      
->>>     -DPYTHON_EXECUTABLE="C:\Anaconda\envs\py3k\python.exe" `
->>>     -DPYTHON_INCLUDE_DIR="C:\Anaconda\envs\py3k\include
+> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G  "Visual Studio 11 Win64"
 ```
-
-The above works in the powershell.
