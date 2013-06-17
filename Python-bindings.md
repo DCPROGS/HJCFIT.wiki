@@ -23,7 +23,7 @@ CMake has to be told explicitly where to find python:
 > cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include
 ```
 
-***Warning:*** The version of anaconda, whether 32bit or 64bit, must match! One my system, where I have anaconda 64bits, the command becomes:
+***Warning:*** The version of anaconda and the compilation target, whether 32bit or 64bit, must match! On my 64bit system, where I have anaconda 64bit, the command becomes:
 
 ```bash
 > cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G  "Visual Studio 11 Win64"
