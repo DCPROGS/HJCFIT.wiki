@@ -16,7 +16,13 @@ The interface files will reside in `likelihood/python/`. It seems CMake has diff
 Python bindings on Windows
 --------------------------
 
-As usual, it is a bit more difficult than strictly necessary. I'm currently working with [anaconda](http://continuum.io/downloads.html). 
+As usual, it is a bit more difficult than strictly necessary. I'm currently working with the [anaconda](http://continuum.io/downloads.html) stack. This is a free distribution with any combination of 32bit/64bit python 2.7/python 3.3.
+
+There are also two main compilation environment, which makes things a bit more difficult.
+
+With Visual Studio:
++++++++++++++++++++
+ 
 CMake has to be told explicitly where to find python:
 
 ```bash
@@ -28,3 +34,14 @@ CMake has to be told explicitly where to find python:
 ```bash
 > cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G  "Visual Studio 11 Win64"
 ```
+
+With MinGW and MSYS:
+++++++++++++++++++++
+
+The command now becomes:
+
+```bash
+> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\libpython27.a -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G "MSYS Makefiles"
+```
+
+Please note that the library against which to link has changed. Generally, python is compiled with Visual Studio. This means that the python dll is incompatible (in some trivially Microsoft TM way) with gcc and gcc code and we have to use this static library instead. 
