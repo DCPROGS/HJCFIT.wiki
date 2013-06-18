@@ -20,8 +20,7 @@ As usual, it is a bit more difficult than strictly necessary. I'm currently work
 
 There are also two main compilation environment, which makes things a bit more difficult.
 
-With Visual Studio:
-+++++++++++++++++++
+### With Visual Studio:
  
 CMake has to be told explicitly where to find python:
 
@@ -35,8 +34,7 @@ CMake has to be told explicitly where to find python:
 > cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G  "Visual Studio 11 Win64"
 ```
 
-With MinGW and MSYS:
-++++++++++++++++++++
+### With MinGW and MSYS:
 
 The command now becomes:
 
