@@ -43,3 +43,16 @@ The command now becomes:
 ```
 
 Please note that the library against which to link has changed. Generally, python is compiled with Visual Studio. This means that the python dll is incompatible (in some trivially Microsoft TM way) with gcc and gcc code and we have to use this static library instead. 
+
+
+Running the tests
+-----------------
+
+Once [behave](http://pythonhosted.org/behave/install.html) has been installed, the test should run through ctest:
+
+```bash
+> make 
+> make test
+```
+
+The test will install dcprogs to a directory in the build tree. This is mainly to have python pickup the dcprogs package that is being compiled. 
