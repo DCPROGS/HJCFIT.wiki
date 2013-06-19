@@ -55,4 +55,5 @@ Once [behave](http://pythonhosted.org/behave/install.html) has been installed, t
 > make test
 ```
 
-The test will install dcprogs to a directory in the build tree. This is mainly to have python pickup the dcprogs package that is being compiled. 
+The test will install dcprogs to a directory in the build tree. This is mainly to have python pickup the dcprogs package that is being compiled. There is yet no automatic installation of behave. And there is something broken with behave's junit interface.
+ 
