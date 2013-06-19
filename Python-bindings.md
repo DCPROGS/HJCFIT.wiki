@@ -67,6 +67,14 @@ Once [behave](http://pythonhosted.org/behave/install.html) has been installed, t
 The test will install dcprogs to a directory in the build tree. This is mainly to have python pickup the dcprogs package that is being compiled. There is yet no automatic installation of behave. And there is something broken with behave's junit interface.
 
 
+On Windows with Visual Studio, things are more complicated, as always. This time the command is:
+
+```bash
+> cd /path/to/build
+> cmake --build . --config Release
+> ctest . -C Release
+```
+
 Installation
 ------------
 
