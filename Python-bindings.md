@@ -31,7 +31,7 @@ CMake has to be told explicitly where to find python:
 ***Warning:*** The version of anaconda and the compilation target, whether 32bit or 64bit, must match! On my 64bit system, where I have anaconda 64bit, the command becomes:
 
 ```bash
-> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G  "Visual Studio 11 Win64"
+> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G  "Visual Studio 11 Win64" ..
 ```
 
 ### With MinGW and MSYS:
@@ -39,7 +39,7 @@ CMake has to be told explicitly where to find python:
 The command now becomes:
 
 ```bash
-> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\libpython27.a -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G "MSYS Makefiles"
+> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\libpython27.a -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G "MSYS Makefiles" ..
 ```
 
 Please note that the library against which to link has changed. Generally, python is compiled with Visual Studio. This means that the python dll is incompatible (in some trivially Microsoft TM way) with gcc and gcc code and we have to use this static library instead. 
