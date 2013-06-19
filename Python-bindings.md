@@ -56,4 +56,9 @@ Once [behave](http://pythonhosted.org/behave/install.html) has been installed, t
 ```
 
 The test will install dcprogs to a directory in the build tree. This is mainly to have python pickup the dcprogs package that is being compiled. There is yet no automatic installation of behave. And there is something broken with behave's junit interface.
- 
+
+
+Installation
+------------
+
+Running make install will (by default) dump the python package to "lib/python2.7/site-packages" on linux (or similar for other version of python" and to "prefix/DCProgs/python-pkg/" on windows. In order for python to pickup the package, the [PYTHONPATH](http://docs.python.org/2/using/cmdline.html#envvar-PYTHONPATH) environment variable may need to be adjusted (especially, of course, on Windows).  
