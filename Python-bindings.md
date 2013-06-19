@@ -34,6 +34,15 @@ CMake has to be told explicitly where to find python:
 > cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -G  "Visual Studio 11 Win64" ..
 ```
 
+Most python distributions will only include a "release" version of the shared libraries, and no "debug" version. Since it is far beyond Microsoft's ken to allow mixing debug and non-debug code, this means the Release configuration is the only one allowed. IDE users should go ahead and click there way to compiling the Release configuration. Command-line users can use the following: 
+
+```bash
+> cd /path/to/build/directory
+> cmake --build . --config Release
+```
+
+The best solution is still to switch to a non-proprietary operating system. Barring that, the non-proprietary compiler option is described below.  
+
 ### With MinGW and MSYS:
 
 The command now becomes:
