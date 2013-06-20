@@ -53,6 +53,11 @@ The command now becomes:
 
 Please note that the library against which to link has changed. Generally, python is compiled with Visual Studio. This means that the python dll is incompatible (in some trivially Microsoft TM way) with gcc and gcc code and we have to use this static library instead. 
 
+Python Bindings on Mac/Linux
+----------------------------
+
+Python bindings should work fairly well on Mac and Linux, with one major caveat.
+If there are more than one version of python installed on the system, it is very likely that CMake will pick up the wrong one. As such, one should always verify that `PYTHON_EXECUTABLE`, `PYTHON_INCLUDE_DIR`, and `PYTHON_LIBRARY` (in "build/CMakeCache.txt", or via "ccmake") point to the right python _and_ point to the _same_ python. Otherwise, the DCProgs will segfault dramatically when run from python.
 
 Running the tests
 -----------------
