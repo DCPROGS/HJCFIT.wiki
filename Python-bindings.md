@@ -62,6 +62,17 @@ If there are more than one version of python installed on the system, it is very
 Running the tests
 -----------------
 
+The test rely on [behave](http://pythonhosted.org/behave/install.html). Unfortunately, there is a bug in the current release version of behave which make it impossible to spew out junit output. Since we use junit in our [continuous integration platform](http://ulam.rc.ucl.ac.uk/jenkins), it is necessary to install [behave](http://pythonhosted.org/behave/install.html) from [source](https://github.com/behave/behave):
+
+```bash
+> git clone https://github.com/behave/behave
+> cd behave
+> python build install
+```
+
+The above should do the trick.
+
+
 Once [behave](http://pythonhosted.org/behave/install.html) has been installed, the test should run through ctest:
 
 ```bash
