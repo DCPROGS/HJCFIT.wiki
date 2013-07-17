@@ -4,4 +4,4 @@ Welcome to the dcprogs wiki!
 
   * [Design](wiki/Design)
   * [Compiling](wiki/Compiling) the library itself
-  * Compiling the [Python bindings](wiki/PythonBindings)
+  * Compiling the [Python bindings](wiki/Python Bindings)
