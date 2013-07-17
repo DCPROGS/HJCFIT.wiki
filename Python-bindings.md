@@ -48,9 +48,7 @@ The best solution is still to switch to a non-proprietary operating system. Barr
 The command now becomes:
 
 ```bash
-$ cmake -DPYTHON_LIBRARY=C:/Anaconda/libs/libpython27.a -DPYTHON_INCLUDE_DIR=C:
-/Anaconda/include -G "MSYS Makefiles" .. -DPYTHON_EXECUTABLE=C:/Anaconda/python
-.exe -DNUMPY_LIBRARIES=/c/Anaconda/Lib/site-packages/numpy/core/lib/npymath.lib
+$ cmake -DPYTHON_LIBRARY=C:/Anaconda/libs/libpython27.a -DPYTHON_INCLUDE_DIR=C:/Anaconda/include -G "MSYS Makefiles" .. -DPYTHON_EXECUTABLE=C:/Anaconda/python.exe -DNUMPY_LIBRARIES=/c/Anaconda/Lib/site-packages/numpy/core/lib/npymath.lib
 ```
 
 Please note that the library against which to link has changed. Generally, python is compiled with Visual Studio. This means that the python dll is incompatible (in some trivially Microsoft TM way) with gcc and gcc code and we have to use this static library instead. 
