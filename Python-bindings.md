@@ -25,9 +25,12 @@ There are also two main compilation environment, which makes things a bit more d
 CMake has to be told explicitly where to find python:
 
 ```bash
-> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include ..
+> cmake -DPYTHON_LIBRARY=C:\Anaconda\libs\python27.lib -DPYTHON_INCLUDE_DIR=C:\Anaconda\include -DCMAKE_INSTALL_PREFIX:PATH=$env:HOME\software ..
 ```
 
+The last switch above, `-DCMAKE_INSTALL_PREFIX:PATH=$env:HOME` tells cmake where the code should be installed. It will all go in a "dcprogs" folder within the folder given here. The command-line above works for powershell. `cmd.exe` users may want to replace `$env:HOME` with `%HOME%`.
+
+ 
 ***Warning:*** The version of anaconda and the compilation target, whether 32bit or 64bit, must match! On my 64bit system, where I have anaconda 64bit, the command becomes:
 
 ```bash
@@ -48,7 +51,7 @@ The best solution is still to switch to a non-proprietary operating system. Barr
 The command now becomes:
 
 ```bash
-$ cmake -DPYTHON_LIBRARY=C:/Anaconda/libs/libpython27.a -DPYTHON_INCLUDE_DIR=C:/Anaconda/include -DPYTHON_EXECUTABLE=C:/Anaconda/python.exe  -G "MSYS Makefiles" .. 
+$ cmake -DPYTHON_LIBRARY=C:/Anaconda/libs/libpython27.a -DPYTHON_INCLUDE_DIR=C:/Anaconda/include -DPYTHON_EXECUTABLE=C:/Anaconda/python.exe -DCMAKE_INSTALL_PREFIX=$HOME/software -G "MSYS Makefiles" .. 
 ```
 
 Please note that the library against which to link has changed. Generally, python is compiled with Visual Studio. This means that the python dll is incompatible (in some trivially Microsoft TM way) with gcc and gcc code and we have to use this static library instead. 
@@ -91,7 +94,64 @@ On Windows with Visual Studio, things are more complicated, as always. This time
 > ctest . -C Release
 ```
 
-Installation
-------------
+Installation and setup
+----------------------
 
-Running make install will (by default) dump the python package to "lib/python2.7/site-packages" on linux (or similar for other version of python" and to "prefix/DCProgs/python-pkg/" on windows. In order for python to pickup the package, the [PYTHONPATH](http://docs.python.org/2/using/cmdline.html#envvar-PYTHONPATH) environment variable may need to be adjusted (especially, of course, on Windows).  
+On all systems, it is possible to adjust the installation path by calling cmake as follows:
+
+```bash
+> cd /path/to/build
+> cmake -DCMAKE_INSTALL_PREFIX:PATH=/path/to/install ..
+```
+The `:PATH` seems only necessary on windows + powershell. It can be left out in other systems or shells. 
+
+### Windows + VS 
+
+The installation process is called from the powershell command-line with 
+
+```bash
+> cd /path/to/build
+> cmake --build . --config  Release --target install
+```
+
+GUI users should build the install target.
+
+All DCProgs files will go into a "dcprogs" folder under the `CMAKE_INSTALL_PREFIX` folder.
+It is now necessary to setup two environment variables:
+
+  - PYTHONPATH: `/path/given/to/cmake_install_prefix/dcprogs/python-pkg` should be added to it.
+    This variable may not exist and may need to be created.
+  - PATH: `/path/given/to/cmake_install_prefix/dcprogs/DLLs` should be added to it.
+
+It should now be possible to run python and play with dcprogs.
+
+### Windows + MinGW
+
+The installation process should be launched from the MSYS command-line:
+
+```bash
+> cd /path/to/build
+> make install
+``` 
+
+All DCProgs files will go into a "dcprogs" folder under the `CMAKE_INSTALL_PREFIX` folder.
+It is now necessary to setup two environment variables:
+
+  - PYTHONPATH: `/path/given/to/cmake_install_prefix/dcprogs/python-pkg` should be added to it.
+    This variable may not exist and may need to be created.
+  - PATH: `/path/given/to/cmake_install_prefix/dcprogs/DLLs;/path/to/MinGW/bin;/path/to/MinGW/lib` should be added to it. The last two paths make it possible for python to find and use dcprogs within and without the MSYS shell.
+
+It should now be possible to run python and play with dcprogs.
+
+### Mac or Linux
+
+The installation process should be launched from the command-line:
+
+```bash
+> cd /path/to/build
+> make install
+``` 
+
+All DCProgs files will go into a "dcprogs" folder under the `CMAKE_INSTALL_PREFIX` folder.
+Assuming that it is `/usr/`, then nothing further needs to be done (although it may require sudo power). Otherwise, one should modify the PYTHONPATH and the LD_LIBRARY_PATH (DYLD_LIBRARY_PATH on Mac) appropriately.
+
