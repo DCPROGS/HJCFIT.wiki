@@ -169,3 +169,14 @@ deleted[^delete the build, not the source directory!] before attempting to set t
   > cmake .. -DCMAKE_CXX_COMPILER=/path/to/compiler
   > make
 ```
+
+
+Finally, it is possible to compile the code to run with 128bit real numbers (as opposed to 64bit). This could alleviate some of the overflow/underflow errors. It is not a solution, however.
+
+```bash
+  > cd /path/to/dcprogs/build
+  > cmake .. -DDCPROGS_LONG_DOUBLE=TRUE
+```
+
+At this juncture, functions that return python scalars are still returning real numbers of 64bit. Functions that return numpy arrays have the correct size, however.
+
