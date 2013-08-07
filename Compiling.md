@@ -153,10 +153,10 @@ Similarly, compiling with a particular installation of
 
 ```bash
   > cd /path/to/dcprogs_source/build
-  > cmake .. -DEIGEN3_INCLUDE_DIR=/path/to/include
+  > cmake .. -DEIGEN3_INCLUDE_DIR=/path/to/include/eigen3
 ```
 
-`path/to/include` should have a directory called `eigen` or `eigen2`.
+On windows, the path is likely something like `\path\to\eigen\installation\include\eigen3`.
 
 
 Finally, it is possible to set the compiler explicitly. However, this *must* be done at the very
