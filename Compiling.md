@@ -171,7 +171,7 @@ deleted[^delete the build, not the source directory!] before attempting to set t
 ```
 
 
-Finally, it is possible to compile the code to run with 128bit real numbers (as opposed to 64bit). This could alleviate some of the overflow/underflow errors. It is not a solution, however.
+Finally, it is possible to compile the code to run with 128bit real numbers (as opposed to 64bit). This could alleviate some of the overflow/underflow errors. It is not a solution (but [this](http://eigen.tuxfamily.org/dox/unsupported/group__MPRealSupport__Module.html) is a step in the right direction), however.
 
 ```bash
   > cd /path/to/dcprogs/build
@@ -179,4 +179,3 @@ Finally, it is possible to compile the code to run with 128bit real numbers (as 
 ```
 
 At this juncture, functions that return python scalars are still returning real numbers of 64bit. Functions that return numpy arrays have the correct size, however.
-
