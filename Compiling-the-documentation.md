@@ -23,7 +23,7 @@ Installing Sphinx
 Installing Breathe
 ------------------
 
-In all cases, do ``pip install Breathe``
+In all cases, do ``pip install Breathe``, or ``easy_install Breathe``. On windows, it might first be necessary to install the pip package via conda.
 
 Installing Sphinx plugin for citation
 -------------------------------------
