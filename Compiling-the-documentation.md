@@ -1,4 +1,4 @@
-The documentation is written using [doxzygen](http://www.stack.nl/~dimitri/doxygen/) for c++, [sphinx](http://sphinx-doc.org/) for python, and [breathe](https://pypi.python.org/pypi/breathe) to tie them together. 
+The documentation is written using [doxygen](http://www.stack.nl/~dimitri/doxygen/) for c++, [sphinx](http://sphinx-doc.org/) for python, and [breathe](https://pypi.python.org/pypi/breathe) to tie them together. 
 It yields [this](http://ucl.github.io/dcprogs/index.html)
 
 Pre-requisites
