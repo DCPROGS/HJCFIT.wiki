@@ -6,3 +6,4 @@ Welcome to the dcprogs wiki!
   * [Compiling](wiki/Compiling) the library itself
   * Compiling the [Python bindings](wiki/Python Bindings)
   * [Installation and Setup](wiki/Installation-and-Setup)
+  * [Compiling the documentation](wiki/Compiling the documentation)
