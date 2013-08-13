@@ -30,7 +30,7 @@ Installing Sphinx plugin for citation
 
 ``sphinxcontrib.bibtext`` makes it possible to use a bibtex file, ``documentation/source/bibliography.bib``, to hold reference to papers. It can be installed with ``pip install sphinxcontrib-bibtex``
 
-** NOTE:** On Mac, with python2.7 installed from brew, I've had to add an empty ``__init__.py`` file in ``site-packages/sphinxcontrib`` for its ``bibtex`` subpackage to be found.
+**NOTE:** On Mac, with python2.7 installed from brew, I've had to add an empty ``__init__.py`` file in ``site-packages/sphinxcontrib`` for its ``bibtex`` subpackage to be found.
 
 
 
