@@ -66,5 +66,8 @@ A fairly bare documentation of the c++ api is available. It can be obtained by r
 The documents are then available at ``build/documentation/html/index.html``.
 
 
+**WARNING:** If using a virtual environment, it is recommended to run ``pip install --upgrade sphinx`` (within the virtual environment) so that sphinx is set up with the right path. Then one should make sure that ``SPHINX_EXECUTABLE`` in `build/CMakeCache.txt`` points to the correct sphinx executable.
+
+
 
 
