@@ -33,8 +33,8 @@ Installing Sphinx plugin for citation
 **NOTE:** On Mac, with python2.7 installed from brew, I've had to add an empty ``__init__.py`` file in ``site-packages/sphinxcontrib`` for its ``bibtex`` subpackage to be found.
 
 
-Compiling the Documentation
-===========================
+Compiling the Documentation for Python
+======================================
 
 The code must be installed and accessible before trying to compile the documentation, at least when the python bindings are compiled.
 This means:
@@ -42,9 +42,28 @@ This means:
 1. The library is in the ``PATH`` (windows), ``DYLD_LIBRARY_PATH`` (Mac), or the ``LD_LIBRARY_PATH`` (Linux)
 1. The python bindings are in the ``PYTHONPATH`` (e.g. ``python -c "import dcprogs.likelihood"`` does not fail)
 
-The reason for this is that python documentation software will interrogate the package to find out what it contains. Hence the package needs to be available and loadable. Please refer to the [wiki](wiki/Installation-and-Setup) for instructions on installing DCProgs.
+The reason for this is that python documentation software will interrogate the package to find out what it contains. Hence the package needs to be available and loadable. Please refer to the [wiki](Installation-and-Setup) for instructions on installing DCProgs.
 
+Once DCProgs is installed and available, do:
 
+```bash
+> cd /path/to/buid/
+> make documentation
+```
+
+The documentation should be available at ``path/to/build/documentation/sphinx/index.html``.
+
+Compiling the documentation without Python bindings
+===================================================
+
+A fairly bare documentation of the c++ api is available. It can be obtained by running
+
+```bash
+> cd /path/to/build/
+> make doxydocs
+```
+
+The documents are then available at ``build/documentation/html/index.html``.
 
 
 
