@@ -27,6 +27,8 @@ It is now necessary to setup two environment variables:
 
 It should now be possible to run python and play with dcprogs.
 
+**NOTE:** Windows does not seem to honor the user PATH. The best option is to move to a sensible and free OS. Otherwise, please set the system PATH.
+
 Windows + MinGW
 ---------------
 
