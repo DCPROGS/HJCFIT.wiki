@@ -67,7 +67,11 @@ It is possible to update it with the following commands:
     > make documentation 
     ``` 
 
-1. Checkout the gh_pages. For the first time: ``git checkout -t origin/gh-pages``. Later on:  ``git checkout gh-pages``.  At this point, the source directory does not contain code anymore. It contains data for the documentation webpage.
+1. Checkout the gh_pages. 
+
+    * For the first time: ``git checkout -t origin/gh-pages``. 
+    * Later on:  ``git checkout gh-pages``.  
+    At this point, the source directory does not contain code anymore. It contains data for the documentation webpage.
 
 1. Copy the new documentation from the build directory to the source directory:
 
