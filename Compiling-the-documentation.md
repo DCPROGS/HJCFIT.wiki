@@ -71,27 +71,27 @@ It is possible to update it with the following commands:
 
 1. Copy the new documentation from the build directory to the source directory:
 
-```bash
-> rsync -r documentation/sphinx/* ..
-```
+    ```bash
+    > rsync -r documentation/sphinx/* ..
+    ```
 
 1. Commit the changes to the documentation. If nothing happens, there were likely no changes:
 
-```bash
-> git commit -a
-```
+    ```bash
+    > git commit -a
+    ```
 
 1. Push the changes back to github so the web-site can be updated:
 
-```bash
-> git push
-```
+    ```bash
+    > git push
+    ```
 
 1. Checkout the master branch again
 
-```bash
-> git checkout master
-```
+   ```bash
+   > git checkout master
+   ```
 
 Compiling the documentation without Python bindings
 ===================================================
