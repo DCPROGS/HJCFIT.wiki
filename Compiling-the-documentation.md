@@ -53,6 +53,59 @@ Once DCProgs is installed and available, do:
 
 The documentation should be available at ``path/to/build/documentation/sphinx/index.html``.
 
+Updating the web-page
+---------------------
+
+The web page resides on the same git repository that the code does in a special branch called ``gh-pages``.
+It is possible to update it with the following commands:
+
+1. Commit any changes to the code that should be kept safe.
+1. Go to the build directory
+1. Update the docs
+
+    ```bash
+    > make documentation 
+    ``` 
+
+1. Checkout the gh_pages:
+
+    * If the web-pages were never checked out on  this computer
+  
+         ```bash
+         > git checkout -t origin/gh-pages
+         ```
+
+    * If the web-pages were checked out before
+  
+        ```bash
+        > git checkout gh-pages
+        ```
+   At this point, the source directory does not contain code anymore. It contains data for the documentation webpage.
+
+1. Copy the new documentation from the build directory to the source directory:
+
+```bash
+> rsync -r documentation/sphinx/* ..
+```
+
+1. Commit the changes to the documentation. If nothing happens, there were likely no changes:
+
+```bash
+> git commit -a
+```
+
+1. Push the changes back to github so the web-site can be updated:
+
+```bash
+> git push
+```
+
+1. Checkout the master branch again
+
+```bash
+> git checkout master
+```
+
 Compiling the documentation without Python bindings
 ===================================================
 
@@ -67,7 +120,5 @@ The documents are then available at ``build/documentation/html/index.html``.
 
 
 **WARNING:** If using a virtual environment, it is recommended to run ``pip install --upgrade sphinx`` (within the virtual environment) so that sphinx is set up with the right path. Then one should make sure that ``SPHINX_EXECUTABLE`` in `build/CMakeCache.txt`` points to the correct sphinx executable.
-
-
 
 
