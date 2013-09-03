@@ -20,7 +20,6 @@ Installing Sphinx
     - ``conda.bat install sphinx``
     - or, ``pip install sphinx``
 
-
 **WARNING:** If using a virtual environment, it is recommended to run ``pip install --upgrade sphinx`` (within the virtual environment) so that sphinx is set up with the right path. Then one should make sure that ``SPHINX_EXECUTABLE`` in `build/CMakeCache.txt`` points to the correct sphinx executable.
 
 
