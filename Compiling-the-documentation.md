@@ -20,6 +20,11 @@ Installing Sphinx
     - ``conda.bat install sphinx``
     - or, ``pip install sphinx``
 
+
+**WARNING:** If using a virtual environment, it is recommended to run ``pip install --upgrade sphinx`` (within the virtual environment) so that sphinx is set up with the right path. Then one should make sure that ``SPHINX_EXECUTABLE`` in `build/CMakeCache.txt`` points to the correct sphinx executable.
+
+
+
 Installing Breathe
 ------------------
 
@@ -52,6 +57,7 @@ Once DCProgs is installed and available, do:
 ```
 
 The documentation should be available at ``path/to/build/documentation/sphinx/index.html``.
+
 
 Updating the web-page
 ---------------------
@@ -112,7 +118,5 @@ A fairly bare documentation of the c++ api is available. It can be obtained by r
 
 The documents are then available at ``build/documentation/html/index.html``.
 
-
-**WARNING:** If using a virtual environment, it is recommended to run ``pip install --upgrade sphinx`` (within the virtual environment) so that sphinx is set up with the right path. Then one should make sure that ``SPHINX_EXECUTABLE`` in `build/CMakeCache.txt`` points to the correct sphinx executable.
 
 
