@@ -61,8 +61,9 @@ The documentation should be available at ``path/to/build/documentation/sphinx/in
 Updating the web-page
 ---------------------
 
-The web page resides on the same git repository that the code does in a special branch called ``gh-pages``.
-It is possible to update it with the following commands:
+The dat for the web page resides on the same git repository that the code does in a special branch called ``gh-pages``. And conversely, github knows to  render [here](http://ucl.github.io/dcprogs/index.html) anything that is in the branch ``gh-pages``. 
+
+It is possible to update the data and the web-page with the following commands:
 
 1. Commit any changes to the code that should be kept safe.
 1. Go to the build directory
@@ -98,6 +99,7 @@ It is possible to update it with the following commands:
     ```bash
     > git push
     ```
+    At this juncture, the data has been updated on the local computer. All that needs to be done is to push it to github, so github knows to render it. 
 
 1. Checkout the master branch again
 
@@ -116,6 +118,5 @@ A fairly bare documentation of the c++ api is available. It can be obtained by r
 ```
 
 The documents are then available at ``build/documentation/html/index.html``.
-
 
 
