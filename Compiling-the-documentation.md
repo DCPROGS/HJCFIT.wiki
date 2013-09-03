@@ -93,14 +93,14 @@ It is possible to update the data and the web-page with the following commands:
     ```bash
     > git commit -a
     ```
+    At this juncture, the data has been updated on the local computer. All that needs to be done is to push it to github, so github knows to render it.
 
 1. Push the changes back to github so the web-site can be updated:
 
     ```bash
     > git push
     ```
-    At this juncture, the data has been updated on the local computer. All that needs to be done is to push it to github, so github knows to render it. 
-
+     
 1. Checkout the master branch again
 
    ```bash
@@ -118,5 +118,4 @@ A fairly bare documentation of the c++ api is available. It can be obtained by r
 ```
 
 The documents are then available at ``build/documentation/html/index.html``.
-
 
