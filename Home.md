@@ -7,3 +7,4 @@ Welcome to the dcprogs wiki!
   * Compiling the [Python bindings](wiki/Python Bindings)
   * [Installation and Setup](wiki/Installation-and-Setup)
   * [Compiling the documentation](wiki/Compiling the documentation)
+  * [Running HJCFIT in ARCHER](wiki/HJCFIT in ARCHER)
