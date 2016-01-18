@@ -19,6 +19,8 @@ if ! [ -z ${_OLD_DYLD_LIBRARY_PATH+x} ] ; then
 fi
 ```
 
+# Jupyter
+
 If you have a global IPython4/Jupyter notebook setup you can create a kernel that runs with the global install of the notebook but inside the virtualenv. In the virtualenv you want to do `pip install ipykernel`
 
 Next you have to define a `kernel.json` file that tell Jupyter how to run the kernel.
