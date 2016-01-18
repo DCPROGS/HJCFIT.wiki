@@ -18,3 +18,38 @@ if ! [ -z ${_OLD_DYLD_LIBRARY_PATH+x} ] ; then
     unset _OLD_DYLD_LIBRARY_PATH
 fi
 ```
+
+If you have a global IPython4/Jupyter notebook setup you can create a kernel that runs with the global install of the notebook but inside the virtualenv. In the virtualenv you want to do `pip install ipykernel`
+
+Next you have to define a `kernel.json` file that tell Jupyter how to run the kernel.
+
+The following will tell you where to install the kernels files. They go into a kernels subdirectory of the following:
+```bash
+jupyter --data-dir
+/Users/jhn/Library/Jupyter
+```
+
+I.e in my case the kernel is defined in /Users/jhn/Library/Jupyter/kernels/dcprogstest/kernel.json
+and you can add logo files there too if you wish named `logo-32x32.png` and `logo-64x64.png`
+
+
+The kernel file look like the following:
+
+```json
+{
+ "language": "python",
+ "display_name": "DCProgs Python 3",
+ "argv": [
+  "/Users/jhn/Envs/dcprogstest/bin/python",
+  "-m",
+  "ipykernel",
+  "-f",
+  "{connection_file}"
+ ],
+  "env": {
+      "DYLD_LIBRARY_PATH": "/Users/jhn/Envs/dcprogstest/lib/"
+ }
+}
+```
+
+Here you have to modify the path to python inside the env and set the DYLD_LIBRARY_PATH same as above
