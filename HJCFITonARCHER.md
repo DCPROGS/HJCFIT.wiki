@@ -102,6 +102,14 @@ From 9am to 5pm, Monday to Friday, there is a __short queue__ available to run i
 qsub -q short -IVl select=1,walltime=0:5:0 -A $BUDGET
 ```
 
+* `-q short`: Indicates we don't want to use the standard queue, but the short one. 
+* `-I` indicates the job is interactive.
+* `-V` exports the user's environment (I think it runs ~/.bashrc)
+* `-l` followed by resource list: 
+  * `select=1` indicates one node will be used
+  * `walltime:0:10:0` indicates 10 minutes of time available for our job
+* `-A $BUDGET` followed by project code indicates the budget the time/resources allocates should go to.
+
 In a short time, you'll be on a MOM node and sent to your $HOME folder. Remember to cd to `$WORK` again, otherwise you can't run `aprun`.
 
 Once there, you can do things like running a likelihood test in 4 nodes:
@@ -115,14 +123,8 @@ More on `aprun` [here](http://www.archer.ac.uk/documentation/user-guide/batch.ph
 See other kinds of queues [here](http://www.archer.ac.uk/documentation/user-guide/batch.php#sec-5.8).
 
 
-### Progress so far
+----
 
-To get acquainted with ARCHER, we've performed a few tests with the current serial code. 
-
-#### Compile and test HJCFIT on the login and MOM nodes
-
-#### Why the previous exercise won't work on computing nodes
-
-#### How to run HJCFIT tests as jobs
+To follow our progress on this, see issue #65.
 
  
