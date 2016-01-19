@@ -22,7 +22,7 @@ make
 make test
 ```
 
-Note that for this work, your .bashrc should load the necessary modules. See 
+Note that for this work, your .bashrc should load the necessary modules. See the "[Environment](https://github.com/DCPROGS/HJCFIT/wiki/HJCFITonARCHER#environment)"
 
 ####Filesystems
 Once logged in ARCHER, there are two different filesystems we need to be aware of:
