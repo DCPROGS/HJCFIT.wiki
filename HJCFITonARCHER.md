@@ -10,7 +10,7 @@ Once logged in ARCHER, there are two different filesystems we need to be aware o
 
 This way, if we submit a job that runs an executable file, that file __has to be__ in the `/work` filesystem, otherwise it won't be visible from the compute nodes and the job will fail.
 
-Note we have a shared folder for RSDG and DCProgs team under `/work/ecse0506/ecse0506/shared where we can place test data sets, etc.
+Note we have a shared folder for RSDG and DCProgs team under `/work/ecse0506/ecse0506/shared` where we can place test data sets, etc.
 
 ####Environment
 
