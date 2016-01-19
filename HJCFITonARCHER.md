@@ -10,7 +10,7 @@ Since we all have SAFE accounts configured for the project, we just need to do:
 ssh $USER@login.archer.ac.uk
 ```
 
-To get the code, build it and test it in the login node, as usual:
+To get the code, build it and test it in the login node, do as usual for Unix systems:
 
 ```
 git clone -b develop https://github.com/DCPROGS/HJCFIT.git
