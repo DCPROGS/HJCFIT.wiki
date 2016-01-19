@@ -16,17 +16,83 @@ We have made a script that'll load all the necessary modules and put it in our `
 
 ####Job files
 
+Job scripts are written on a PBS file and follow a specific structure. Here's a sample job script that runs a hello world bash script :
+
+```
+#!/bin/bash --login
+
+#PBS -N hello_archer
+#PBS -l select=1
+#PBS -l walltime=0:0:30
+#PBS -A $BUDGET
+
+# This shifts to the $WORK directory
+cd $WORK
+
+aprun -n 24 ./scripts/hello_archer.sh
+```
+
+Job files need a few parameters to be set in the header of the PBS script:
+
+* `-N <string>`: Specifies job name
+* `-l select=<number>`: Number of nodes needed
+* `-l walltime=<hours>:<minutes>:<seconds>`: time requested for the job
+* `-A <project_code>`: budget code from where the used time will be subtracted 
+
+The body of the job script moves the executing to the $WORK folder where we have our executables and then uses `aprun` to execute the script in parallel using 24 nodes.
+
 
 #### Submitting a job
+
+To submit a job in the queue, you can do this:
+
+```
+qsub myjobfile.pbs
+```
+
+This will submit it to the general queue, and you can check its status with 
+
+```
+qstat -u $USER
+```
+
+Or 
+
+```
+checkQueue
+```
+
+To delete a job you have submitted:
+
+```
+qdel <job_ID_seen_in_queue>
+```
 
 
 #### Queues
 
+The standard queue takes sometimes too long for jobs to be run.
 
+From 9am to 5pm, Monday to Friday, there is a short queue available to run interactive jobs. You will land on a MOM node once you've launched the job, and will be able to run `aprun` that'll trigger tasks in the compute nodes. This is very handy for short tests. Jobs are restricted to 20 minutes wall time and a maximum of 8 nodes. This is the command you need to run:
 
+```
+qsub -q short -IVl select=1,walltime=0:5:0 -A $BUDGET
+```
+
+In a short time, you'll be on a MOM node in your $HOME folder. Remember to change to $WORK again, otherwise you can't run `aprun`.
+
+Once there, you can do things like running a likelihood test in 4 nodes:
+
+```
+aprun -n 4 ./HJCFIT/build/likelihood/test_likelihood
+```
+
+See other kinds of queues [here](http://www.archer.ac.uk/documentation/user-guide/batch.php#sec-5.8).
 
 
 ### Progress so far
+
+
 
 #### Compile and test HJCFIT on the login and MOM nodes
 
