@@ -1,5 +1,3 @@
-#Parallelization and porting of single-channel analysis tools to ARCHER
-
 We are working under a eCSE grant to restructure and improve DCProgs as well as enable the use of the __[ARCHER high-performance computing platform](http://www.archer.ac.uk)__ to increase the efficiency of the likelihood calculation when dealing with large data sets. 
  
 We will use this space to document how to run HJCFIT's code in ARCHER while we are working on development. 
