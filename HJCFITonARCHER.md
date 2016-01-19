@@ -1,6 +1,6 @@
-To get acquainted with ARCHER, we've performed a few tests with the current serial code.
-
 ###Some background information
+
+There's good documentation about ARCHER on their website, but here's an extract of what it's been useful to know so far.
 
 ####Filesystems
 Once logged in ARCHER, there are two different filesystems we need to be aware of:
@@ -95,7 +95,7 @@ See other kinds of queues [here](http://www.archer.ac.uk/documentation/user-guid
 
 ### Progress so far
 
-
+To get acquainted with ARCHER, we've performed a few tests with the current serial code. 
 
 #### Compile and test HJCFIT on the login and MOM nodes
 
