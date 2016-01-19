@@ -1,6 +1,6 @@
 ###Some background information
 
-There's good documentation about ARCHER on their website, but here's an extract of what it's been useful to know so far.
+There's good documentation about ARCHER on [their website](http://www.archer.ac.uk), but here's an extract of what has been useful to know so far.
 
 #### Loging in to ARCHER and getting HJCFIT
 
