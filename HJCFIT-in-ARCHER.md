@@ -6,4 +6,4 @@ We will use this space to document how to run HJCFIT's code in ARCHER while we a
 
 * Request access to ARCHER and log in. Developers have an account under this eCSE grant, but other users need to [request access for themselves](https://www.archer.ac.uk/access/). It might not be worth until our work is done, though.
 * General information about ARCHER [here](http://www.archer.ac.uk/documentation/user-guide/) and more specifically about [ARCHER environment and module loading](http://www.archer.ac.uk/documentation/user-guide/development.php) and [running jobs in ARCHER](http://www.archer.ac.uk/documentation/user-guide/batch.php).
-* More specific information on running DCProgs/HJCFIT jobs in ARCHER.
+* More specific information on [running DCProgs/HJCFIT jobs in ARCHER](https://github.com/DCPROGS/HJCFIT/wiki/HJCFITonARCHER).
