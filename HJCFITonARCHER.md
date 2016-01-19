@@ -125,6 +125,6 @@ See other kinds of queues [here](http://www.archer.ac.uk/documentation/user-guid
 
 ----
 
-To follow our progress on this, see issue #65.
+To follow our progress on this, see [issue #65](https://github.com/DCPROGS/HJCFIT/issues/65).
 
  
