@@ -2,6 +2,26 @@
 
 There's good documentation about ARCHER on their website, but here's an extract of what it's been useful to know so far.
 
+#### Loging in to ARCHER and getting HJCFIT
+
+Since we all have SAFE accounts configured for the project, we just need to do:
+
+```
+ssh $USER@login.archer.ac.uk
+```
+
+To get the code, build it and test it in the login node, as usual:
+
+```
+git clone -b develop https://github.com/DCPROGS/HJCFIT.git
+cd HJCFIT
+mkdir build
+cd build
+cmake ..
+make 
+make test
+```
+
 ####Filesystems
 Once logged in ARCHER, there are two different filesystems we need to be aware of:
 
