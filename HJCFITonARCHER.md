@@ -120,7 +120,7 @@ aprun -n 4 ./HJCFIT/build/likelihood/test_likelihood
 
 More on `aprun` [here](http://www.archer.ac.uk/documentation/user-guide/batch.php#sec-5.4.2).
 
-See other kinds of queues [here](http://www.archer.ac.uk/documentation/user-guide/batch.php#sec-5.8).
+See other kinds of ARCHER queues [here](http://www.archer.ac.uk/documentation/user-guide/batch.php#sec-5.8).
 
 
 ----
