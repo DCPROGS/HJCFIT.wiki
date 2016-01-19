@@ -6,4 +6,4 @@ We will use this space to document how to run HJCFIT's code in ARCHER while we a
 
 * General information about ARCHER [here](http://www.archer.ac.uk/documentation/user-guide/) and more specifically about [ARCHER environment and module management](http://www.archer.ac.uk/documentation/user-guide/development.php) and [running jobs in ARCHER](http://www.archer.ac.uk/documentation/user-guide/batch.php).
 
-* More specific information on [running DCProgs/HJCFIT jobs in ARCHER](https://github.com/DCPROGS/HJCFIT/wiki/HJCFITonARCHER).
+* Some specific information on [running DCProgs/HJCFIT jobs in ARCHER](https://github.com/DCPROGS/HJCFIT/wiki/HJCFITonARCHER).
