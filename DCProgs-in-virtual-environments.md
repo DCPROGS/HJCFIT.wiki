@@ -24,6 +24,12 @@ fi
 If you have a global IPython4/Jupyter notebook setup you can create a kernel that runs with the global install of the notebook but inside the virtualenv. In the virtualenv you want to do `pip install ipykernel`
 
 Next you have to define a `kernel.json` file that tell Jupyter how to run the kernel.
+This can be done mostly automatically see http://ipython.readthedocs.org/en/latest/install/kernel_install.html From the virtualenv running something like 
+```
+python -m ipykernel install --user --name dcprogsenv --display-name "DCProgs Env"
+```
+should do the trick. Next we probably have to add the DYLD_LIBRARY_PATH to the kernel spec. See below:
+
 
 The following will tell you where to install the kernels files. They go into a kernels subdirectory of the following:
 ```bash
