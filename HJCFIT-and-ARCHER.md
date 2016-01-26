@@ -2,7 +2,7 @@ We are working under a eCSE grant to restructure and improve DCProgs as well as 
  
 We will use this space to document how to run HJCFIT's code in ARCHER while we are working on development. 
 
-* Some specific information on [running DCProgs/HJCFIT jobs in ARCHER](wiki/Running HJCFIT on ARCHER).
+* Some specific information on [running DCProgs/HJCFIT jobs in ARCHER](https://github.com/DCPROGS/HJCFIT/wiki/Running-HJCFIT-on-ARCHER).
 
 * How to request access to ARCHER: Developers have an account under this eCSE grant, but other users need to [request access for themselves](https://www.archer.ac.uk/access/). Note it might not be worth until our work is done and put in the master branch, though.
 
