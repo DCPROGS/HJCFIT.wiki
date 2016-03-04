@@ -1,5 +1,54 @@
 There's good documentation about ARCHER on [their website](http://www.archer.ac.uk), but here's an extract of what has been useful to know so far.
 
+####Filesystems
+Once logged in ARCHER, there are two different filesystems we need to be aware of:
+
+ * `/home`: This is the place were we land when logging in ARCHER. It is __only visible from the login nodes and the MOM nodes__ (the ones that can run `aprun` and send tasks to the compute nodes). You should use this space for storing job files (PBS files), outputs and the like.
+ * `/work`: This is __visible from everywhere__: login, MOM and compute nodes. You should use this for storing executable files that'll be run by the compute nodes and other files that the compute nodes need to have access to when running those executables.
+
+Note we have a shared folder for RSDG and DCProgs team under `/work/ecse0506/ecse0506/shared` where we can place test data sets, etc.
+
+
+####.bashrc
+
+To make your life easier, it is a good idea to add in your `.bashrc` two lines to create variables to move around the filesystem:
+
+```
+export WORK=/work/ecse0506/ecse0506/$USER
+export SHARED=/work/ecse0506/ecse0506/shared
+```
+
+You can also configure aliases, like:
+
+```
+alias qu="qstat -u $USER"
+```
+
+And make the system put you on the $WORK filesystem from start, load a virtual environment or source a [scrip](https://github.com/DCPROGS/HJCFIT/blob/develop/utils/archer/loadArcherModules.sh)t to load all necessary modules to work on HJCFIT, so you don't have to do it everytime you log into ARCHER. See a sample `.bashrc` [here](https://github.com/DCPROGS/HJCFIT/blob/develop/utils/archer/sample_bashrc).
+
+####Python Virtual Environment
+
+To work with Python on ARCHER, we are using a virtual environment, which is the strategy recommended by ARCHER. 
+
+To create it, you can run [this script](https://github.com/DCPROGS/HJCFIT/blob/develop/utils/archer/createVirtualEnv.sh) that will install all the necessary packages to run HJCFIT in a virtual environment called `dcprogs`. 
+
+You will also need to install any extra packages or projects you need, for example to work with DCPYPS, you'll need to clone it and then install it:
+
+```
+cd $WORK
+git clone https://github.com/DCPROGS/DCPYPS.git
+cd DCPYPS
+python setup.py install
+```
+
+Once the virtual environment is ready, you can activate or deactivate it with:
+
+```
+source activate dcprogs
+source deactivate dcprogs
+```
+
+
 #### Loging in to ARCHER and getting HJCFIT
 
 Since we all have SAFE accounts configured for the project, we just need to do:
@@ -22,17 +71,7 @@ make test
 
 Note that for this work, your .bashrc should have loaded all the necessary modules. See the "[Environment](https://github.com/DCPROGS/HJCFIT/wiki/Running-HJCFIT-on-ARCHER#environment)" section.
 
-####Filesystems
-Once logged in ARCHER, there are two different filesystems we need to be aware of:
 
- * `/home`: This is the place were we land when logging in ARCHER. It is __only visible from the login nodes and the MOM nodes__ (the ones that can run `aprun` and send tasks to the compute nodes). You should use this space for storing job files (PBS files), outputs and the like.
- * `/work`: This is __visible from everywhere__: login, MOM and compute nodes. You should use this for storing executable files that'll be run by the compute nodes and other files that the compute nodes need to have access to when running those executables.
-
-Note we have a shared folder for RSDG and DCProgs team under `/work/ecse0506/ecse0506/shared` where we can place test data sets, etc.
-
-####Environment
-
-We have made a script that'll load all the necessary modules and put it in our `.bashrc` to run HJCFIT when logging in. You can see those [here](https://github.com/DCPROGS/HJCFIT/tree/develop/utils).
 
 ####Job files
 
