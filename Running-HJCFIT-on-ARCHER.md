@@ -168,9 +168,3 @@ Note that if you are on a __Windows__ machine and want to run `scp` from the com
 choco install win32-openssh
 ```
 
-
-----
-
-To follow our progress on this, see [issue #65](https://github.com/DCPROGS/HJCFIT/issues/65).
-
- 
