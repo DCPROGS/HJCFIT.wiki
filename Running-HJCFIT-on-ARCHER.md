@@ -160,6 +160,17 @@ More on `aprun` [here](http://www.archer.ac.uk/documentation/user-guide/batch.ph
 See other kinds of ARCHER queues [here](http://www.archer.ac.uk/documentation/user-guide/batch.php#sec-5.8).
 
 
+####Copying files to and from ARCHER
+
+You might need to copy files to/from ARCHER. This can be done via `scp`, for example. See [ARCHER's documentation](http://www.archer.ac.uk/documentation/transfer/#ARCHER_scp).
+
+Note that if you are on a __Windows__ machine and want to run `scp` from the command line, you can use [chocolatey](https://chocolatey.org) and install it like this:
+
+```
+choco install win32-openssh
+```
+
+
 ----
 
 To follow our progress on this, see [issue #65](https://github.com/DCPROGS/HJCFIT/issues/65).
