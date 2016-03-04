@@ -36,9 +36,7 @@ You will also need to install any extra packages or projects you need, for examp
 
 ```
 cd $WORK
-git clone https://github.com/DCPROGS/DCPYPS.git
-cd DCPYPS
-python setup.py install
+pip install git+https://github.com/DCPROGS/DCPYPS.git
 ```
 
 Once the virtual environment is ready, you can activate or deactivate it with:
