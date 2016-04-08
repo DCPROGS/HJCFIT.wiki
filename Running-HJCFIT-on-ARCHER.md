@@ -179,3 +179,29 @@ python: error while loading shared libraries: libpython3.5m.so.1.0: cannot open 
 
 This happens because aprun copies python to the compute node. 
 It breaks because the r path to libpython3.5m.so.1.0 is is defined as `$ORIGIN/../lib/` and the linker resolves $ORIGIN to the directory where the executable is installed. You can prevent aprun from coping the executable by passing -b to it (see the aprun man page) Alternatively you can set LD_LIBRARY_PATH to help python find the library. 
+
+
+####Building mpi4py on Archer
+
+Building mpi4py on Archer for use with the cray mpi and Anaconda was a bit complicated
+
+The following worked for me:
+```
+export CC=cc
+export CXX=CC
+python setup.py build --mpi=mpich3
+python setup.py install
+```
+where mpi.cfg contained
+```
+# MPICH3 example
+# --------------
+[mpich3]
+mpi_dir              = /opt/cray/mpt/7.2.6/gni/mpich-gnu/51
+mpicc                = /opt/cray/craype/2.4.2/bin/cc
+mpicxx               = /opt/cray/craype/2.4.2/bin/CC
+#include_dirs         = %(mpi_dir)s/include
+#libraries            = mpich opa mpl rt pthread
+#library_dirs         = %(mpi_dir)s/lib
+#runtime_library_dirs = %(library_dirs)s
+```
