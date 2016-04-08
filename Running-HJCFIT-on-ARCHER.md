@@ -168,3 +168,14 @@ Note that if you are on a __Windows__ machine and want to run `scp` from the com
 choco install win32-openssh
 ```
 
+
+####Virtualenvs on archer.
+
+When running Anaconda python in a virtual env you may see something like.
+
+```
+python: error while loading shared libraries: libpython3.5m.so.1.0: cannot open shared object file: No such file or directory
+```
+
+This happens because aprun copies python to the compute node. 
+It breaks because the r path to libpython3.5m.so.1.0 is is defined as `$ORIGIN/../lib/` and the linker resolves $ORIGIN to the directory where the executable is installed. You can prevent aprun from coping the executable by passing -b to it (see the aprun man page) Alternatively you can set LD_LIBRARY_PATH to help python find the library. 
